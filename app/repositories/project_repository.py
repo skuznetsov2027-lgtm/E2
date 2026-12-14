@@ -57,7 +57,8 @@ class ProjectRepository:
         project = Project(**data.model_dump())
         self.db.add(project)
         await self.db.commit()
-        # Повертаємо через get_by_id, щоб підвантажився порожній список tasks без помилки MissingGreenlet в async
+        # Повертаємо через get_by_id, щоб підвантажився порожній список tasks
+        # без помилки MissingGreenlet в async
         return await self.get_by_id(project.id)  # type: ignore
 
     async def update(self, project: Project, data: ProjectUpdate) -> Project:
